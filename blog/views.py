@@ -1,3 +1,16 @@
 from django.shortcuts import render
+from .models import Post
+from django.utils import timezone
 
 # Create your views here.
+# make sure to wite a function that matches the name in the urls.py file
+
+
+# all functions take in a request
+def post_list(request):
+    # we can create a query that will allow us to store the list of objects in a posts varaible
+    posts = Post.objects.filter(published_date__lte=timezone.now()).order_by('published_date')
+    # three arguments when rendering - request, html page that needs to be loaded, data that is needed to be passed to the html page
+    # in between teh {} we create a binding... we bind the post variable to a variable name that the html page will use to load the results of the query
+    # 'name_of_html_variable' : query_result_variable
+    return render(request, 'blog/post_list.html', {'posts' : posts})
